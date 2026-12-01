@@ -44,3 +44,6 @@ table{white-space:normal;table-layout:auto}th,td{vertical-align:middle;overflow-
 .tablewrap td .actions,.tablewrap td .row{display:inline-flex;flex-wrap:nowrap;gap:6px;min-width:max-content;margin:0;align-items:center}
 .tablewrap td .actions>button,.tablewrap td .row>button{flex:0 0 auto;margin:0}
 @media(max-width:900px){.tablewrap td:has(button),.tablewrap td:has(.linkbutton){max-width:none;min-width:max-content;white-space:nowrap}.tablewrap td button,.tablewrap td .linkbutton{min-height:44px;padding:8px 10px;white-space:nowrap}}
+
+/* V1.2.7 — filtros do controle de terceiros */
+.third-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:16px 0;align-items:end}.third-filters label{min-width:0;margin:0}.third-filters select{width:100%;min-width:0}.wallet-tabs{flex-wrap:wrap}.wallet-tabs button{white-space:normal}

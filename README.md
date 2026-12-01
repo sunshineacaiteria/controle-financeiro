@@ -19,3 +19,11 @@ Limitações: não foi validado com OAuth real. O fechamento redistribui compras
 - Pix, débito e dinheiro: formulário simplificado para pagamentos únicos imediatos; preservação de registros históricos com condições diferentes.
 - Forma de pagamento identificada nas tabelas de lançamentos e compras cadastradas.
 - Mantida a rotina de pagamento automático e as regras financeiras existentes.
+
+## V1.2.7 — Compras de terceiros
+- Meus cartões → Compras de terceiros: responsável, cartão, parcelas únicas/parceladas/fixas, filtros e histórico.
+- Recebimentos parciais, antecipados, quitação de parcelas, data real, forma, observação, edição e estorno. Antecipar/quitar distribui o valor pelas parcelas em ordem de vencimento; recorrências fixas somente até o mês selecionado.
+- Fatura e limite integrais. Indicadores pessoais excluem terceiros; pagamentos de fatura parcialmente pagos são rateados proporcionalmente em centavos entre compras próprias e de terceiros. Saldo disponível considera o pagamento integral e reembolso efetivamente recebido. Projeção considera ambos os fluxos, em coluna separada, sem tratá-los como renda ou despesa pessoal.
+- Mantidas as 12 abas do Google Sheets: responsável na compra existente e reembolsos em CONFIGURACOES (kind=thirdReceipt). Não há migração obrigatória.
+- Compras com reembolsos ativos não podem ser alteradas/excluídas sem estornar os recebimentos; arquivar preserva o histórico. Faturas mistas com histórico de pagamento têm alterações de composição bloqueadas.
+- Testar com conta de teste. Não voltar a versões anteriores após cadastrar terceiros: elas não conhecem a separação de valores. A integração real com Google e a aparência em dispositivos ainda requerem homologação.
