@@ -1,9 +1,6 @@
-# Controle Financeiro — versão inicial de teste
+# Controle Financeiro 1.2.6 — candidato a publicação
+Substitua os arquivos na raiz do GitHub somente após testar com uma conta de teste. Inclua icon.svg e icon.png. O cliente OAuth e as 12 abas JSON existentes foram mantidos. Não é necessário recriar a planilha. Guarde a versão anterior para retorno.
 
-Envie index.html, style.css, app.js e privacidade.html à raiz do repositório controle-financeiro. Acesse https://sunshineacaiteria.github.io/controle-financeiro/ e entre com um usuário de teste autorizado. Não envie credenciais secretas.
+Alterações: arquivamento de lançamentos, receitas e investimentos; pagamentos imediatos opcionais; recebimentos parciais; calendário com valores restantes; três cartões prioritários e favoritos; cores e vigência de vencimento dos cartões; personalização e identidade visual.
 
-A base é criada no Drive do usuário com uma propriedade de identificação. As 12 abas armazenam ID e registro JSON; parcelas e faturas são calculadas pelo site, não materializadas nas abas nesta versão. Não edite o JSON manualmente. Os valores são armazenados em centavos. O aplicativo não usa Firebase nem armazenamento local de tokens.
-
-Teste primeiro com dados fictícios: criar compra, pagar parcialmente, sair e entrar, verificar persistência, abrir outra conta autorizada, criar sonho, depositar e retirar. OAuth em teste pode exigir nova autorização. O site não foi testado com credenciais reais. Não utilize simultaneamente em duas abas: a verificação de mudanças não é uma trava transacional entre dispositivos. Em caso de falha na criação inicial, confira a planilha no Drive antes de tentar novamente.
-
-Limitações: primeiro vencimento do cartão é manual; não há cálculo automático por fechamento, limite disponível, exportação, importação, instalação PWA, filtros avançados ou edição individual de parcelas. A aba de histórico registra operações básicas; restauração e exclusões exigem revisão antes de uso real. Não há suporte offline. Esta é uma versão inicial, não uma versão definitiva validada.
+Limitações: não foi validado com OAuth real. O fechamento redistribui compras ainda não iniciadas com vencimento original automático; preserva faturas fechadas ou com histórico de pagamento, parcelas iniciadas, ajustes recorrentes e vencimentos manuais. O primeiro vencimento é sugerido e pode ser alterado manualmente. A prévia identifica as compras mantidas. A interface é uma adaptação das referências, não reprodução pixel a pixel. As tabelas largas podem ter rolagem interna. Teste a persistência e os estornos antes de usar dados reais. Não use simultaneamente em duas abas: não há trava transacional entre dispositivos. Não há suporte offline.
