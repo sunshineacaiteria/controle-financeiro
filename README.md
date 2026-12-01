@@ -4,3 +4,7 @@ Substitua os arquivos na raiz do GitHub somente após testar com uma conta de te
 Alterações: arquivamento de lançamentos, receitas e investimentos; pagamentos imediatos opcionais; recebimentos parciais; calendário com valores restantes; três cartões prioritários e favoritos; cores e vigência de vencimento dos cartões; personalização e identidade visual.
 
 Limitações: não foi validado com OAuth real. O fechamento redistribui compras ainda não iniciadas com vencimento original automático; preserva faturas fechadas ou com histórico de pagamento, parcelas iniciadas, ajustes recorrentes e vencimentos manuais. O primeiro vencimento é sugerido e pode ser alterado manualmente. A prévia identifica as compras mantidas. A interface é uma adaptação das referências, não reprodução pixel a pixel. As tabelas largas podem ter rolagem interna. Teste a persistência e os estornos antes de usar dados reais. Não use simultaneamente em duas abas: não há trava transacional entre dispositivos. Não há suporte offline.
+
+## V1.2.6.3
+- Ajuste geral do tamanho, espaçamento e quebra de linha dos botões, ações em tabelas e janelas, desktop e celular.
+- JavaScript financeiro mantido sem alterações.
