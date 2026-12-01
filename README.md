@@ -8,3 +8,14 @@ Limitações: não foi validado com OAuth real. O fechamento redistribui compras
 ## V1.2.6.3
 - Ajuste geral do tamanho, espaçamento e quebra de linha dos botões, ações em tabelas e janelas, desktop e celular.
 - JavaScript financeiro mantido sem alterações.
+
+## V1.2.6.4
+- Forma de pagamento direta: Crédito substitui A pagar / boleto, mantendo a lógica de pendência.
+- Espaçamento entre filtros, tabelas e indicadores.
+- Arquivamento e reativação de qualquer categoria, preservando os vínculos históricos.
+
+## V1.2.6.5
+- Ações nas tabelas em linha única, com rolagem horizontal local no desktop e celular.
+- Pix, débito e dinheiro: formulário simplificado para pagamentos únicos imediatos; preservação de registros históricos com condições diferentes.
+- Forma de pagamento identificada nas tabelas de lançamentos e compras cadastradas.
+- Mantida a rotina de pagamento automático e as regras financeiras existentes.
