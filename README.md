@@ -44,3 +44,9 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Compras cadastradas de todos os meses, ações de edição, reajuste, arquivamento e exclusão.
 - Ações de gerenciamento no Controle de terceiros; exclusões utilizam as proteções existentes.
 - Exclusão de cartão acessível pelo menu; cartões com histórico só podem ser desativados.
+
+### V1.2.7.4
+- Nome do cartão e parcela referente ao mês selecionado nas compras (0/n antes do início; —/n se não houver parcela no mês; n/n após o término).
+- Tela individual com fatura e compras visíveis, mantendo Histórico e Editar.
+- Ver compras próprias nas faturas da visão geral e lançamentos, inclusive pendências anteriores. Consulta sem gravação.
+- Parcelas antes de Contas por pessoa. Ações existentes e cálculos preservados.
