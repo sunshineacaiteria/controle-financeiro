@@ -58,5 +58,5 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Atalho Novo lançamento em Controle de terceiros, reutilizando os cadastros de cartão e empréstimo. Categoria dispensada para terceiros.
 - Faturas sem fundo rosa e menu móvel com destaque único e rótulo Lançamento. Mensagens WhatsApp preservadas.
 
-### V1.2.7.7
+### V1.2.7.8
 - Permite novas compras em faturas com histórico de pagamentos, preservando a alocação anterior entre despesas próprias e de terceiros. Proteções de edição e exclusão mantidas.
