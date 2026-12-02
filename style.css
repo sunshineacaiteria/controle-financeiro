@@ -47,3 +47,17 @@ table{white-space:normal;table-layout:auto}th,td{vertical-align:middle;overflow-
 
 /* V1.2.7 — filtros do controle de terceiros */
 .third-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:16px 0;align-items:end}.third-filters label{min-width:0;margin:0}.third-filters select{width:100%;min-width:0}.wallet-tabs{flex-wrap:wrap}.wallet-tabs button{white-space:normal}
+/* V1.2.7.1 — menu móvel compacto */
+#nav .mobile-more{display:none}
+@media screen and (max-width:900px), screen and (pointer:coarse) and (max-width:1100px){
+#nav{grid-template-columns:repeat(5,minmax(0,1fr));position:relative;gap:3px;overflow:visible}
+#nav button[data-page]:nth-child(n+5){display:none}
+#nav .mobile-more{display:block;grid-column:5;grid-row:1;color:#294b45;background:transparent}
+#nav.more-open button[data-page]:nth-child(n+5){display:block;grid-column:span 5;text-align:left;background:#f5f6f8;padding:10px 16px;color:#294b45;min-height:40px}
+#nav.more-open button[data-page]:nth-child(n+5) .nav-icon{display:inline-block;margin:0 10px 0 0}
+#nav.more-open button[data-page]:nth-child(n+5) .desktop-nav-label{display:inline}
+#nav.more-open button[data-page]:nth-child(n+5) .mobile-nav-label{display:none}
+#nav.more-open{max-height:70vh;overflow-y:auto}
+#nav button[data-page="2"]{background:#294b45;color:white;border-radius:15px}
+}
+.wallet-invoice b.positive{color:#16834b}.wallet-invoice b.negative{color:#b42318}

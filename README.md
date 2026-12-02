@@ -27,3 +27,10 @@ Limitações: não foi validado com OAuth real. O fechamento redistribui compras
 - Mantidas as 12 abas do Google Sheets: responsável na compra existente e reembolsos em CONFIGURACOES (kind=thirdReceipt). Não há migração obrigatória.
 - Compras com reembolsos ativos não podem ser alteradas/excluídas sem estornar os recebimentos; arquivar preserva o histórico. Faturas mistas com histórico de pagamento têm alterações de composição bloqueadas.
 - Testar com conta de teste. Não voltar a versões anteriores após cadastrar terceiros: elas não conhecem a separação de valores. A integração real com Google e a aparência em dispositivos ainda requerem homologação.
+
+## V1.2.7.1 — candidata a testes
+- Faturas pessoais sem total integral; pagamento da visão pessoal direcionado à parte própria. Pagamentos integrais na aba Cartões continuam distribuídos entre os saldos. Histórico pessoal mostra a parcela pessoal. Pagamentos mistos podem ser corrigidos por estorno e novo registro.
+- Empréstimos próprios e para terceiros em LANCAMENTOS (loan=true); entrada do empréstimo próprio registrada manualmente em Receitas. Para empréstimos de terceiros, o repasse inicial do principal não é registrado automaticamente; somente pagamentos ao banco e reembolsos são registrados nesta funcionalidade.
+- Controle de terceiros centralizado, parcelas, previsão, WhatsApp com revisão pelo usuário. Recorrências sem término: cálculo até o maior entre mês selecionado e atual. Não há compartilhamento automático.
+- Faturas ordenadas, vencimento/status/cores; calendário arredondado apenas na visualização; menu móvel com Mais.
+- Testar com conta de teste, especialmente faturas mistas com pagamentos existentes, estornos, empréstimos, projeção e menu móvel. Não voltar a versões antigas após cadastrar empréstimos. Sem validação real OAuth ou visual nesta entrega.
