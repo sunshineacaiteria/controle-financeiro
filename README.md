@@ -70,3 +70,7 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 
 ### V1.2.8.0
 - Visão geral: abaixo do saldo acumulado de investimentos, mostra depósitos menos retiradas do mês selecionado. Verde para positivo, vermelho para negativo, cinza para zero. Movimentações excluídas não são consideradas. Sem alteração no saldo acumulado ou nas regras financeiras.
+
+## V1.2.8.1
+- Sino após seletor de mês.
+- Compra avulsa no Controle de terceiros, sem cartão ou empréstimo; impacto no caixa opcional (padrão não). Recebimentos, alertas, calendário, WhatsApp, exclusão e restauração reutilizam o fluxo existente.

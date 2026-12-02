@@ -78,3 +78,5 @@ table{white-space:normal;table-layout:auto}th,td{vertical-align:middle;overflow-
 header{position:relative}#alertsPanel{position:absolute;right:0;top:100%;width:min(420px,100%);max-height:min(65vh,520px);overflow:auto;background:white;color:#253d37;border:1px solid #dce3df;box-shadow:0 12px 36px #294b4533;border-radius:12px;padding:16px;z-index:30}#alertsPanel small{color:inherit}#alertsPanel small.negative{color:#963b36}#alertsPanel small.due-soon{color:#b45309}#alertsPanel h2{margin:0;font-size:1.1rem}#alertsPanel .actions{flex-wrap:wrap}#alertsPanel button{font-size:.82rem;padding:8px 10px}
 
 .metric .investment-month{display:block;font-weight:600;margin-top:6px;font-size:.78rem}.metric .investment-month.gain{color:#16834b}.metric .investment-month.loss{color:#b42318}.metric .investment-month.neutral{color:#73847d}
+
+#alertsButton{margin-right:0;margin-left:8px}@media(max-width:600px){#alertsButton{margin-left:4px;margin-right:0}}
