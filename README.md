@@ -74,3 +74,9 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 ## V1.2.8.1
 - Sino após seletor de mês.
 - Compra avulsa no Controle de terceiros, sem cartão ou empréstimo; impacto no caixa opcional (padrão não). Recebimentos, alertas, calendário, WhatsApp, exclusão e restauração reutilizam o fluxo existente.
+
+
+## V1.2.8.2
+- Compras avulsas únicas, parceladas e fixas, com valor por parcela, quantidade e encerramento opcional.
+- Reajuste de compras fixas pela função existente, preservando recebimentos.
+- Impacto opcional no caixa: total na compra única/parcelada; compra fixa com primeira saída na compra e demais saídas nos vencimentos. Reajustes com impacto no caixa somente em meses futuros.
