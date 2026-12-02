@@ -34,3 +34,6 @@ Limitações: não foi validado com OAuth real. O fechamento redistribui compras
 - Controle de terceiros centralizado, parcelas, previsão, WhatsApp com revisão pelo usuário. Recorrências sem término: cálculo até o maior entre mês selecionado e atual. Não há compartilhamento automático.
 - Faturas ordenadas, vencimento/status/cores; calendário arredondado apenas na visualização; menu móvel com Mais.
 - Testar com conta de teste, especialmente faturas mistas com pagamentos existentes, estornos, empréstimos, projeção e menu móvel. Não voltar a versões antigas após cadastrar empréstimos. Sem validação real OAuth ou visual nesta entrega.
+
+## V1.2.7.2 — ordem do menu
+Configurações é o último item de navegação no desktop e no menu Mais do celular. IDs das páginas e regras financeiras preservados.
