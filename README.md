@@ -67,3 +67,6 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Cartões: detalhamento do limite utilizado e da fatura mensal por responsável. A divisão de pagamentos bancários entre terceiros é proporcional; diferenças de conciliação, quando existentes, são exibidas separadamente.
 - Receitas: referência no próprio mês ou mês seguinte. Receitas antigas mantêm a referência original; alterações de referência de receitas fixas possuem vigência. IDs dos recebimentos permanecem vinculados ao mês previsto original. O fluxo de caixa e a projeção anual permanecem baseados nas datas previstas/reais, enquanto o orçamento utiliza o mês de referência.
 - Validação local: sintaxe JavaScript e cenários simulados de recebimento, virada de ano e pagamento de fatura. Integração real Google Sheets e interface em dispositivos ainda requerem homologação.
+
+### V1.2.8.0
+- Visão geral: abaixo do saldo acumulado de investimentos, mostra depósitos menos retiradas do mês selecionado. Verde para positivo, vermelho para negativo, cinza para zero. Movimentações excluídas não são consideradas. Sem alteração no saldo acumulado ou nas regras financeiras.
