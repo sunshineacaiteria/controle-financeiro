@@ -53,3 +53,7 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 
 ### V1.2.7.5
 - Mensagens WhatsApp mensal e extrato completo formatadas com emojis, separadores, valores, parcelas e previsão mensal. Somente apresentação; sem mudanças nos cálculos ou armazenamento.
+
+### V1.2.7.6
+- Atalho Novo lançamento em Controle de terceiros, reutilizando os cadastros de cartão e empréstimo. Categoria dispensada para terceiros.
+- Faturas sem fundo rosa e menu móvel com destaque único e rótulo Lançamento. Mensagens WhatsApp preservadas.

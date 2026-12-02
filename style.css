@@ -61,3 +61,16 @@ table{white-space:normal;table-layout:auto}th,td{vertical-align:middle;overflow-
 #nav button[data-page="2"]{background:#294b45;color:white;border-radius:15px}
 }
 .wallet-invoice b.positive{color:#16834b}.wallet-invoice b.negative{color:#b42318}
+
+/* V1.2.7.6 — atalhos de terceiros, faturas sem fundo, navegação móvel */
+.third-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.third-heading h2{margin:0}.third-heading>button{flex:0 0 auto}.third-launch-options{margin:10px 0 16px}.third-launch-options button{flex:1 1 140px}
+.wallet-invoice b{background:transparent;padding:5px 0;font-weight:700}.wallet-invoice b small{font-weight:400;color:#73847d}.wallet-invoice b.negative small{color:#b42318}.wallet-invoice b.positive small{color:#73847d}
+@media screen and (max-width:900px), screen and (pointer:coarse) and (max-width:1100px){
+#nav button[data-page="2"]{background:transparent;color:#294b45;border-radius:9px}#nav button[data-page="2"].active{background:#294b45;color:white}
+#nav>button[data-page]:nth-child(-n+4),#nav .mobile-more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:5px 1px;text-align:center;font-size:10px;line-height:1.15}
+#nav>button .nav-icon{display:block;width:auto;margin:0;font-size:19px;line-height:1.1}#nav button[data-page="2"] .nav-icon{font-size:25px}#nav button[data-page="2"] .mobile-nav-label{font-size:clamp(8px,2.5vw,11px);white-space:nowrap}
+#nav .mobile-more.current-more{background:#294b45;color:white}#nav.more-open .mobile-more.current-more{background:transparent;color:#294b45}#nav.more-open button[data-page]:nth-child(n+5).active{background:#294b45;color:white}
+#nav.more-open button[data-page]:nth-child(n+5) .nav-icon{display:inline-block;margin:0 10px 0 0}#nav button:not(.active):focus:not(:focus-visible){outline:none}#nav button:not(.active):hover{background:transparent}#nav.more-open button[data-page]:nth-child(n+5):not(.active):hover{background:#f5f6f8}#nav .mobile-more.current-more:not(:hover){background:#294b45;color:white}#nav.more-open .mobile-more.current-more{background:transparent!important;color:#294b45!important}
+}
+
+.wallet-invoice b.positive small.invoice-paid{color:#16834b}
