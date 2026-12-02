@@ -80,3 +80,12 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Compras avulsas únicas, parceladas e fixas, com valor por parcela, quantidade e encerramento opcional.
 - Reajuste de compras fixas pela função existente, preservando recebimentos.
 - Impacto opcional no caixa: total na compra única/parcelada; compra fixa com primeira saída na compra e demais saídas nos vencimentos. Reajustes com impacto no caixa somente em meses futuros.
+
+## V1.2.8.3
+- Minhas receitas na segunda posição do menu desktop e em Mais no celular, com as funções e o histórico existentes.
+- Oito temas salvos por conta na base Google; verde petróleo padrão.
+- Ajuda, manual e tour pelas telas reais, sem criar lançamentos. Boas-vindas para contas sem registros financeiros que ainda não concluíram ou dispensaram o tour.
+- Botão central móvel abre o formulário e permanece selecionado até outra aba ser escolhida.
+
+## V1.2.8.4
+- Controle de terceiros: filtro Origem (Todas, Cartão, Empréstimo, Compra avulsa), combinado com os filtros existentes. Aplica-se aos indicadores, parcelas, contas, previsão e compartilhamento.
