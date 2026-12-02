@@ -35,5 +35,12 @@ Limitações: não foi validado com OAuth real. O fechamento redistribui compras
 - Faturas ordenadas, vencimento/status/cores; calendário arredondado apenas na visualização; menu móvel com Mais.
 - Testar com conta de teste, especialmente faturas mistas com pagamentos existentes, estornos, empréstimos, projeção e menu móvel. Não voltar a versões antigas após cadastrar empréstimos. Sem validação real OAuth ou visual nesta entrega.
 
-## V1.2.7.2 — ordem do menu
+## V1.2.7.3 — ordem do menu
 Configurações é o último item de navegação no desktop e no menu Mais do celular. IDs das páginas e regras financeiras preservados.
+
+
+### V1.2.7.3
+- Navegação Fatura/Compras funcional na tela individual, com seleção destacada.
+- Compras cadastradas de todos os meses, ações de edição, reajuste, arquivamento e exclusão.
+- Ações de gerenciamento no Controle de terceiros; exclusões utilizam as proteções existentes.
+- Exclusão de cartão acessível pelo menu; cartões com histórico só podem ser desativados.
