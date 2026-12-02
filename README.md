@@ -50,3 +50,6 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Tela individual com fatura e compras visíveis, mantendo Histórico e Editar.
 - Ver compras próprias nas faturas da visão geral e lançamentos, inclusive pendências anteriores. Consulta sem gravação.
 - Parcelas antes de Contas por pessoa. Ações existentes e cálculos preservados.
+
+### V1.2.7.5
+- Mensagens WhatsApp mensal e extrato completo formatadas com emojis, separadores, valores, parcelas e previsão mensal. Somente apresentação; sem mudanças nos cálculos ou armazenamento.
