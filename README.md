@@ -60,3 +60,10 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 
 ### V1.2.7.8
 - Permite novas compras em faturas com histórico de pagamentos, preservando a alocação anterior entre despesas próprias e de terceiros. Proteções de edição e exclusão mantidas.
+
+### V1.2.7.9
+- Visão geral: resultado previsto por referência e projeção de caixa separados; detalhamento da composição; vencimentos ordenados e situações coloridas.
+- Central de notificações no cabeçalho: despesas pessoais, faturas e recebimentos de terceiros vencidos ou com vencimento nos próximos três dias. Alertas internos ao aplicativo, não notificações push.
+- Cartões: detalhamento do limite utilizado e da fatura mensal por responsável. A divisão de pagamentos bancários entre terceiros é proporcional; diferenças de conciliação, quando existentes, são exibidas separadamente.
+- Receitas: referência no próprio mês ou mês seguinte. Receitas antigas mantêm a referência original; alterações de referência de receitas fixas possuem vigência. IDs dos recebimentos permanecem vinculados ao mês previsto original. O fluxo de caixa e a projeção anual permanecem baseados nas datas previstas/reais, enquanto o orçamento utiliza o mês de referência.
+- Validação local: sintaxe JavaScript e cenários simulados de recebimento, virada de ano e pagamento de fatura. Integração real Google Sheets e interface em dispositivos ainda requerem homologação.
