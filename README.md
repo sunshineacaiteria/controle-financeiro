@@ -89,3 +89,11 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 
 ## V1.2.8.4
 - Controle de terceiros: filtro Origem (Todas, Cartão, Empréstimo, Compra avulsa), combinado com os filtros existentes. Aplica-se aos indicadores, parcelas, contas, previsão e compartilhamento.
+
+## V1.2.8.5
+- Visão geral: resultado previsto por referência, descontando os compromissos planejados e somente a parcela das compras à vista não coberta pelo saldo anterior livre.
+- Receitas antecipadas reservadas pela referência, líquidas de pagamentos antecipados; movimentações realizadas são ordenadas por data/hora de registro.
+- Detalhar valores apresenta a composição do orçamento, uso do saldo anterior e compras à vista individualizadas, além da composição de caixa já existente.
+- Sem alterações na fórmula do saldo disponível, saldo previsto final, relatórios ou estrutura de dados. A distribuição é uma convenção de planejamento, não rastreamento bancário.
+
+- Detalhamento de receitas: data prevista, referência financeira, recebido até o mês, saldo a receber, receitas destinadas ao mês seguinte e composição das entradas de caixa (realizadas, previstas e pendentes anteriores). Valores informativos, sem alterar a projeção final.
