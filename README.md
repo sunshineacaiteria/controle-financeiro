@@ -97,3 +97,11 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Sem alterações na fórmula do saldo disponível, saldo previsto final, relatórios ou estrutura de dados. A distribuição é uma convenção de planejamento, não rastreamento bancário.
 
 - Detalhamento de receitas: data prevista, referência financeira, recebido até o mês, saldo a receber, receitas destinadas ao mês seguinte e composição das entradas de caixa (realizadas, previstas e pendentes anteriores). Valores informativos, sem alterar a projeção final.
+
+## V1.2.8.6 — Receita por dia útil e simplificação
+- Receitas por dia útil reutilizam a recorrência fixa: diária em centavos × dias da jornada, com reajuste e encerramento existentes. O calendário pode usar o mês previsto de recebimento ou o mês de referência financeira, à escolha do usuário. Ajuste pontual de dias antes de confirmar recebimento.
+- Estados e sugestões de municípios pela API pública de localidades do IBGE; digitação manual se indisponível. Feriados nacionais fixos e 9 de julho em SP são automáticos quando habilitados. Outros feriados estaduais, municipais e móveis precisam ser cadastrados em MM-DD ou AAAA-MM-DD; não há cobertura nacional automática de feriados locais nesta versão.
+- Destino pessoal padrão ou benefício separado: recebimento confirmado e registro de utilização/estorno, sem somar ao caixa pessoal. Uso registrado no cartão de benefício em Minhas receitas/Visão geral, não no formulário geral de lançamentos.
+- Detalhamento com três blocos e seções expansíveis; fórmulas de saldo e projeção preservadas para registros existentes. Lista inicial de cinco lançamentos; resumos por pessoa e seções secundárias recolhíveis.
+- Backup JSON integral para guardar os registros originais; restauração automática do JSON não implementada. Atualização manual da planilha. Otimização da identificação de novos registros. O mecanismo de detecção de conflitos pré-existente permanece, sem garantia de transação atômica entre dispositivos.
+- Inclui filtro de calendário, detalhes de relatórios recolhidos, saldo de empréstimo ao banco, movimentação mensal por investimento e agrupamento de ações nas compras dos cartões/terceiros. Não foram reformuladas todas as tabelas ou todos os menus de ações. Validar integração com Google e interface em dispositivos reais antes de uso definitivo.
