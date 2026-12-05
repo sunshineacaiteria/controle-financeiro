@@ -108,3 +108,9 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 
 ## V1.2.8.7 — Datas brasileiras nos feriados
 - Cadastro e edição em DD/MM (anual) ou DD/MM/AAAA (específico), com validação e deduplicação. Formatos anteriores continuam compatíveis. Nenhuma alteração nas fórmulas de saldo.
+
+## V1.2.8.8 — Calendário de trabalho flexível
+- Feriados adicionais e feriados trabalhados, em DD/MM ou DD/MM/AAAA, com validação, deduplicação e retirada individual. Exceções trabalhadas prevalecem nos dias da jornada; ajustes manuais mensais continuam prioritários.
+- Retirada da opção exclusiva de SP; calendários antigos preservam o 9 de julho quando aplicável, apresentado na lista de adicionais. Novos cadastros não o incluem automaticamente.
+- Edições do calendário de receitas existentes têm mês de vigência (mês de recebimento); não alteram meses anteriores e não podem atingir recebimentos confirmados. Feriados nacionais fixos continuam opcionais; móveis e locais permanecem manuais.
+- Sem alterações nas fórmulas de saldo ou de projeção.
