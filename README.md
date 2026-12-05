@@ -105,3 +105,6 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Detalhamento com três blocos e seções expansíveis; fórmulas de saldo e projeção preservadas para registros existentes. Lista inicial de cinco lançamentos; resumos por pessoa e seções secundárias recolhíveis.
 - Backup JSON integral para guardar os registros originais; restauração automática do JSON não implementada. Atualização manual da planilha. Otimização da identificação de novos registros. O mecanismo de detecção de conflitos pré-existente permanece, sem garantia de transação atômica entre dispositivos.
 - Inclui filtro de calendário, detalhes de relatórios recolhidos, saldo de empréstimo ao banco, movimentação mensal por investimento e agrupamento de ações nas compras dos cartões/terceiros. Não foram reformuladas todas as tabelas ou todos os menus de ações. Validar integração com Google e interface em dispositivos reais antes de uso definitivo.
+
+## V1.2.8.7 — Datas brasileiras nos feriados
+- Cadastro e edição em DD/MM (anual) ou DD/MM/AAAA (específico), com validação e deduplicação. Formatos anteriores continuam compatíveis. Nenhuma alteração nas fórmulas de saldo.
