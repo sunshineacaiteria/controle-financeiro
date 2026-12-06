@@ -114,3 +114,8 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Retirada da opção exclusiva de SP; calendários antigos preservam o 9 de julho quando aplicável, apresentado na lista de adicionais. Novos cadastros não o incluem automaticamente.
 - Edições do calendário de receitas existentes têm mês de vigência (mês de recebimento); não alteram meses anteriores e não podem atingir recebimentos confirmados. Feriados nacionais fixos continuam opcionais; móveis e locais permanecem manuais.
 - Sem alterações nas fórmulas de saldo ou de projeção.
+
+## V1.2.8.9 — Terceiros a receber na visão geral
+- Indicador mensal por vencimento: total, recebido até o mês selecionado, pendente, vencido e parcela pendente com impacto no caixa. Inclui cartões, empréstimos e avulsas.
+- Atalho para Controle de terceiros no mês selecionado. Detalhamento recolhível informa devoluções pendentes já consideradas na projeção, incluindo atrasos anteriores no mês atual.
+- Nenhuma alteração em cadastro, recebimentos, saldo disponível, resultado previsto ou fórmula de projeção.
