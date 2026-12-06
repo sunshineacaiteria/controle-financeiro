@@ -119,3 +119,8 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Indicador mensal por vencimento: total, recebido até o mês selecionado, pendente, vencido e parcela pendente com impacto no caixa. Inclui cartões, empréstimos e avulsas.
 - Atalho para Controle de terceiros no mês selecionado. Detalhamento recolhível informa devoluções pendentes já consideradas na projeção, incluindo atrasos anteriores no mês atual.
 - Nenhuma alteração em cadastro, recebimentos, saldo disponível, resultado previsto ou fórmula de projeção.
+
+## V1.2.9.0 — Visão geral simplificada
+- Terceiros a receber no cartão principal: apenas compras avulsas com desconto no saldo, pelo mês de vencimento e saldo pendente após recebimentos confirmados.
+- Retirada da caixinha separada de terceiros. Todos os lançamentos do mês são exibidos na mesma tabela, sem limite de cinco.
+- Fórmulas financeiras e demais funcionalidades preservadas.
