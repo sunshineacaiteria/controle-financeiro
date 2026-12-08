@@ -124,3 +124,8 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Terceiros a receber no cartão principal: apenas compras avulsas com desconto no saldo, pelo mês de vencimento e saldo pendente após recebimentos confirmados.
 - Retirada da caixinha separada de terceiros. Todos os lançamentos do mês são exibidos na mesma tabela, sem limite de cinco.
 - Fórmulas financeiras e demais funcionalidades preservadas.
+
+## V1.2.9.1 — Recebimentos de terceiros no caixa pessoal
+- Somente devoluções de compras avulsas com cashImpact=true entram no saldo disponível e nas entradas projetadas, inclusive em relatórios e detalhamento. Recebimentos de cartões, empréstimos e avulsas sem desconto permanecem no controle de terceiros.
+- Pagamentos reais ao banco e projeções de obrigações bancárias preservados. O recálculo aplica-se também aos registros existentes, sem apagar histórico.
+- Ícone PNG recuperado do WebP enviado, para manter o atalho Apple existente.
