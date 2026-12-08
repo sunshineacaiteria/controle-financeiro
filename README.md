@@ -129,3 +129,7 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Somente devoluções de compras avulsas com cashImpact=true entram no saldo disponível e nas entradas projetadas, inclusive em relatórios e detalhamento. Recebimentos de cartões, empréstimos e avulsas sem desconto permanecem no controle de terceiros.
 - Pagamentos reais ao banco e projeções de obrigações bancárias preservados. O recálculo aplica-se também aos registros existentes, sem apagar histórico.
 - Ícone PNG recuperado do WebP enviado, para manter o atalho Apple existente.
+
+## V1.2.9.2 — Projeção pessoal
+- Projeção pessoal exclui pagamentos realizados e previstos de cartões e empréstimos de terceiros, inclusive na abertura da série. Mantém somente a parte própria da fatura e os fluxos de compras avulsas com impacto no caixa. Detalhamento discrimina saídas e devoluções dessas compras.
+- Saldo disponível realizado, orçamento mensal, controle de terceiros e dados existentes mantidos. A projeção pessoal pode divergir do caixa bancário real quando há pagamentos de terceiros. Relatórios projetados acompanham a mesma regra; realizados permanecem intactos.
