@@ -144,3 +144,9 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Saldo livre previsto abaixo dos três indicadores, somente quando há receita do mês seguinte incluída no caixa projetado até o mês escolhido. Considera recebimentos efetivos e parcelas ainda previstas no próprio mês, sem duplicação. Nome do mês automático e virada de ano.
 - Três indicadores lado a lado também em telas estreitas. Detalhamento mostra a reserva e o saldo livre. Saldo disponível e projeção total mantidos; nenhuma migração.
 - Validação de sintaxe e cenários locais; integração Google e apresentação em dispositivos reais requerem teste.
+
+## V1.2.9.5 — Identificação e verificação automática de versão
+- Versão em Configurações e na tela de login. Verifica version.json na abertura, ao retornar ao aplicativo e a cada cinco minutos com a tela ativa. Consulta sem cache e sem credenciais.
+- Aviso de nova versão com botão Atualizar agora; não recarrega sozinho nem interrompe salvamentos ou formulários abertos. Reabre com URL única e arquivos JS/CSS versionados.
+- Publicar os oito arquivos juntos na raiz do GitHub Pages. Em cada atualização futura, alterar APP_VERSION, version.json, versão do login e parâmetros JS/CSS de index.html. O aviso só funciona após instalar esta versão pela primeira vez; celulares com versões anteriores precisam abrir o endereço atualizado manualmente.
+- Nenhum cálculo ou esquema de dados alterado. A disponibilidade depende da publicação do GitHub Pages; não é possível forçar a atualização de um aparelho offline ou de uma versão que ainda não possua o verificador.
