@@ -138,3 +138,9 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Resultado previsto = receitas pessoais do mês de referência menos despesas pessoais totais do mês, pagas ou pendentes. Remove a prioridade de consumo do saldo anterior.
 - Detalhamento do orçamento simplificado. Saldo disponível, terceiros a receber, projeção de caixa e referência das receitas preservados.
 - Sem alteração de estrutura ou migração de dados.
+
+## V1.2.9.4 — Resultado mensal e saldo livre previsto
+- Resultado mensal por referência: exclui compras únicas diretas integralmente pagas via Pix, débito ou dinheiro; mantém compromissos planejados mesmo pagos, receitas pessoais e exclusão de terceiros/investimentos.
+- Saldo livre previsto abaixo dos três indicadores, somente quando há receita do mês seguinte incluída no caixa projetado até o mês escolhido. Considera recebimentos efetivos e parcelas ainda previstas no próprio mês, sem duplicação. Nome do mês automático e virada de ano.
+- Três indicadores lado a lado também em telas estreitas. Detalhamento mostra a reserva e o saldo livre. Saldo disponível e projeção total mantidos; nenhuma migração.
+- Validação de sintaxe e cenários locais; integração Google e apresentação em dispositivos reais requerem teste.

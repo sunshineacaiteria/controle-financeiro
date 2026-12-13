@@ -101,3 +101,6 @@ header{position:relative}#alertsPanel{position:absolute;right:0;top:100%;width:m
 
 /* Três indicadores no cartão principal, com quebra em telas estreitas. */
 .hero-summary>div{min-width:0}.hero-summary strong{overflow-wrap:anywhere}@media(max-width:480px){.hero-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-summary>div:last-child{grid-column:1/-1}}
+
+/* V1.2.9.4 — saldo livre em linha independente; três indicadores em qualquer largura. */
+.hero-free{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff40;margin-top:14px;padding-top:12px}.hero-free>div{min-width:0}.hero-free>div>small:first-child{color:#fff;font-weight:600}.hero-free .hero-free-note{font-size:.78rem;margin-top:3px}.hero-free>strong{font-size:1.15rem;text-align:right;white-space:nowrap;color:#fff}.hero-summary>div>small{min-height:2.8em;line-height:1.35}.hero-summary strong{white-space:normal;overflow-wrap:anywhere}@media(max-width:480px){.hero-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.hero-summary>div:last-child{grid-column:auto}.hero-summary>div>small{font-size:10px;min-height:4.1em}.hero-summary strong{font-size:clamp(11px,3.3vw,15px)}.hero-free>strong{font-size:1rem}}
