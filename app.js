@@ -244,53 +244,8 @@ function daysTo(d){return Math.round((Date.parse(d)-Date.parse(today()))/8640000
 function statusHTML(x){let p=obligationPaid(x),n=daysTo(x.date),label=p>=x.amount?'Pago':n<0?'Vencida':n===0?'Vence hoje':n<=3?'Vence em '+n+' dia'+(n===1?'':'s'):p>0?'Parcial':'Pendente';return '<span class="due-status '+(p>=x.amount?'positive':n<=0?'negative':n<=3?'due-soon':'muted')+'">'+label+'</span>'}
 // Planejamento por referência: o caixa real e annualRows permanecem independentes.
 function budgetResult(m){
- const first=m+'-01',last=m+'-31',actual=x=>x.date&&x.date<=today(),inMonth=x=>actual(x)&&x.date>=first&&x.date<=last;
- const ls=new Map(active(db.LANCAMENTOS).map(x=>[x.id,x])),rs=new Map(db.RECEITAS.map(x=>[x.id,x]));
- const payments=active(db.PAGAMENTOS).filter(actual),receiptsReal=receivedRows(),ob=obligations(m);
- const reference=p=>{const [id,k]=p.ref.split(':'),r=rs.get(id);return r?dateAt(k+'-01',receiptOffset(r,k)).slice(0,7):k};
- const due=p=>{if(p.ref.startsWith('F:'))return p.ref.split(':')[2];const [id,i]=p.ref.split(':'),l=ls.get(id);return l&&Number.isInteger(+i)?dateAt(l.start,+i).slice(0,7):''};
- const isImmediate=p=>{const l=ls.get(p.ref.split(':')[0]);return !!l&&!l.card&&!l.loan&&!l.avulsa&&!l.thirdPerson&&l.type==='Única'&&l.start===l.purchase&&['pix','debit','cash'].includes(l.method)&&p.date===l.purchase&&p.ref===l.id+':0'};
- const immediateByRef=new Map();for(const p of payments.filter(isImmediate))immediateByRef.set(p.ref,(immediateByRef.get(p.ref)||0)+p.value);
- const immediateTotal=sum(ob,x=>Math.min(x.amount,immediateByRef.get(x.ref)||0));
- const gross=sum(ob,x=>x.amount),planned=gross-immediateTotal,revenue=sum(receipts(m),x=>x.value);
- // Receitas antecipadas não são sobra livre do mês anterior. Compensar contas já antecipadas da mesma referência.
- const earmarked=new Map(),add=(map,k,v)=>map.set(k,(map.get(k)||0)+v);
- for(const p of receiptsReal.filter(x=>x.date<first)){let k=reference(p);if(k>=m)add(earmarked,k,p.value)}
- for(const p of payments.filter(x=>x.date<first)){let k=due(p);if(k>=m&&!isImmediate(p))add(earmarked,k,-personalPayment(p))}
- const opening=balance(m,false),funds=new Map();let free=Math.max(0,opening),reserved=0;
- // Priorizar a reserva das referências futuras, depois a do próprio mês.
- for(const [k,v] of [...earmarked].sort((a,b)=>b[0].localeCompare(a[0]))){let keep=Math.min(free,Math.max(0,v));funds.set(k,keep);free-=keep;reserved+=keep}
- const openingFree=free;let currentAdvance=0,other=0,oldUsed=0,budgetUsed=0,oldOther=0,oldRestored=0;const detail=[];
- const takeOld=v=>{let n=Math.min(free,Math.max(0,v));free-=n;return n};
- const takeFund=(k,v)=>{let n=Math.min(funds.get(k)||0,Math.max(0,v));funds.set(k,(funds.get(k)||0)-n);return n};
- const takeOther=v=>{let n=Math.min(other,Math.max(0,v));other-=n;return n};
- const exhaustFunds=v=>{v-=takeFund(m,v);for(const k of [...funds.keys()].filter(k=>k!==m).sort())v-=takeFund(k,v);return v};
- const events=[];const event=(p,kind,value,ref='')=>{if(value>0)events.push({date:p.date,stamp:p.createdAt||'',id:p.id||'',kind,value,ref,p})};
- for(const p of receiptsReal.filter(inMonth))event(p,'receipt',p.value,reference(p));
- for(const p of payments.filter(inMonth)){
-  const own=personalPayment(p),k=due(p);
-  if(isImmediate(p)&&k===m)event(p,'immediate',own,k);else if(own>0&&k>=m)event(p,'planned',own,k);else event(p,'otherOut',own,k);
-  event(p,'otherOut',Math.max(0,p.value-own));
- }
- for(const p of cashThirdReceipts().filter(inMonth))event(p,'otherIn',p.value);
- for(const p of avulsaOutflows().filter(inMonth))event(p,'otherOut',p.value);
- for(const p of active(db.MOV_SONHOS).filter(inMonth))event(p,p.value>=0?'otherOut':'otherIn',Math.abs(p.value));
- // Ordem por data efetiva, depois hora de registro. Empates legados: entradas antes de saídas.
- const rank={receipt:0,otherIn:0,planned:1,otherOut:2,immediate:3};
- events.sort((a,b)=>a.date.localeCompare(b.date)||((a.stamp&&b.stamp)?a.stamp.localeCompare(b.stamp):rank[a.kind]-rank[b.kind])||rank[a.kind]-rank[b.kind]||a.id.localeCompare(b.id));
- for(const e of events){let v=e.value;
-  if(e.kind==='receipt'){
-   if(e.ref===m){let restore=Math.min(v,currentAdvance);currentAdvance-=restore;free+=restore;oldRestored+=restore;v-=restore}
-   if(e.ref>=m)add(funds,e.ref,v);else other+=v;
-  }else if(e.kind==='otherIn')other+=v;
-  else if(e.kind==='immediate'){
-   let old=takeOld(v),rest=v-old;oldUsed+=old;budgetUsed+=rest;v=rest;v-=takeOther(v);exhaustFunds(v);
-   detail.push({date:e.date,name:ls.get(e.p.ref.split(':')[0])?.name||'Compra à vista',value:e.value,old,budget:rest});
-  }else if(e.kind==='planned'){
-   v-=takeFund(e.ref,v);let old=takeOld(v);v-=old;oldOther+=old;if(e.ref===m)currentAdvance+=old;v-=takeOther(v);exhaustFunds(v);
-  }else {v-=takeOther(v);let old=takeOld(v);oldOther+=old;v-=old;exhaustFunds(v)}
- }
- return {opening,reserved,openingFree,free,revenue,gross,planned,immediateTotal,oldUsed,budgetUsed,oldOther,oldRestored,detail,result:revenue-planned-budgetUsed};
+ const revenue=sum(receipts(m),x=>x.value),gross=sum(obligations(m),x=>x.amount);
+ return {revenue,gross,result:revenue-gross};
 }
 // Explica as duas referências sem alterar o orçamento nem a projeção de caixa.
 function projectionReceiptDetail(m){
@@ -305,7 +260,7 @@ function projectionReceiptDetail(m){
  const pendingPrior=m===today().slice(0,7)?priorReceipts(m):0;
  return '<h3>Receitas por referência e data de recebimento</h3>'+table(['Receita','Data prevista','Mês de referência','Previsto','Recebido até o mês','A receber','Destino no orçamento'],data)+table(['Distribuição das receitas previstas (informativa)','Valor'],[['Receitas de mês anterior destinadas a este mês',money(sum(incoming,x=>x.value))],['Receitas previstas neste mês destinadas ao seguinte',money(sum(shifted,x=>x.value))]])+'<h3>Composição das entradas na projeção de caixa</h3>'+table(['Entradas de caixa','Valor'],[['Recebimentos realizados neste mês',money(cashActual)],['Receitas previstas deste mês ainda não recebidas',money(pendingScheduled)],['Receitas pendentes de meses anteriores incluídas na projeção',money(pendingPrior)],['Total de entradas na projeção',money(cashActual+pendingScheduled+pendingPrior)]])+'<p class="muted">A referência define o orçamento. A data de recebimento define o caixa. Por exemplo, uma receita prevista em dezembro para janeiro compõe o orçamento de janeiro, mas entra na projeção de caixa de dezembro se prevista para dezembro e no saldo disponível apenas após o recebimento. Os valores acima explicam as entradas já incluídas no saldo previsto final; não devem ser somados novamente.</p>';
 }
-function projectionDetail(m){let a=annualRows(m.slice(0,4),'projected').find(x=>x.month===m),b=budgetResult(m),next=dateAt(m+'-01',1).slice(0,7),shift=sum(scheduledReceipts(m).filter(x=>receiptOffset(x,m)),x=>x.value),box=(h,rows)=>'<h3>'+h+'</h3>'+table(['Descrição','Valor'],rows.map(([k,v])=>[k,money(v)])),fold=(h,body)=>'<details class="finance-fold"><summary>'+h+'</summary>'+body+'</details>';view('Detalhamento financeiro · '+m,box('Orçamento do mês',[['Receitas previstas',b.revenue],['Compromissos planejados',-b.planned],['Gastos à vista sobre o orçamento',-b.budgetUsed],['<b>Resultado previsto</b>',b.result]])+box('Uso do saldo anterior',[['Saldo anterior livre',b.openingFree],['Compras à vista cobertas',-b.oldUsed],['Outras movimentações líquidas',b.oldRestored-b.oldOther],['<b>Saldo anterior restante</b>',b.free]])+fold('Ver compras à vista',table(['Compra','Data','Valor','Saldo anterior','Orçamento'],b.detail.map(x=>[esc(x.name),brDate(x.date),money(x.value),money(x.old),money(x.budget)])))+box('Projeção de caixa',[['Saldo inicial da projeção',a.balance-a.net],['Entradas realizadas e previstas',a.receipt],['Saídas realizadas e previstas',-a.expense],['Investimentos líquidos',-a.reserve],['Devoluções de compras avulsas pagas com meu dinheiro',a.avulsaIn],['Compras avulsas pagas com meu dinheiro',-a.avulsaOut],['<b>Saldo previsto final</b>',a.balance]])+(shift?'<p><b>Receitas previstas destinadas a '+next+': '+money(shift)+'</b><br><small>Informativo: já consideradas nas entradas conforme a data de caixa; não somar novamente.</small></p>':'')+fold('Terceiros a receber na projeção',thirdProjectionDetail(m))+fold('Ver referência das receitas',projectionReceiptDetail(m))+fold('Cálculo avançado',box('Conciliação do orçamento',[['Despesas totais',b.gross],['Compras à vista identificadas',b.immediateTotal],['Saldo anterior realizado',b.opening],['Receitas antecipadas reservadas',b.reserved],['Outras movimentações do saldo anterior',b.oldOther],['Reposição do saldo anterior',b.oldRestored]])+'<small>A prioridade do saldo anterior é uma regra de planejamento, não identificação bancária.</small>'))}
+function projectionDetail(m){let a=annualRows(m.slice(0,4),'projected').find(x=>x.month===m),b=budgetResult(m),next=dateAt(m+'-01',1).slice(0,7),shift=sum(scheduledReceipts(m).filter(x=>receiptOffset(x,m)),x=>x.value),box=(h,rows)=>'<h3>'+h+'</h3>'+table(['Descrição','Valor'],rows.map(([k,v])=>[k,money(v)])),fold=(h,body)=>'<details class="finance-fold"><summary>'+h+'</summary>'+body+'</details>';view('Detalhamento financeiro · '+m,box('Orçamento do mês',[['Receitas previstas do mês de referência',b.revenue],['Despesas pessoais do mês (pagas e pendentes)',-b.gross],['<b>Resultado previsto</b>',b.result]])+'<p class="muted">O resultado considera todas as receitas e despesas pessoais do mês de referência, independentemente da data de pagamento ou recebimento. Saldo anterior, terceiros e transferências de investimentos não compõem esse resultado.</p>'+box('Projeção de caixa',[['Saldo inicial da projeção',a.balance-a.net],['Entradas realizadas e previstas',a.receipt],['Saídas realizadas e previstas',-a.expense],['Investimentos líquidos',-a.reserve],['Devoluções de compras avulsas pagas com meu dinheiro',a.avulsaIn],['Compras avulsas pagas com meu dinheiro',-a.avulsaOut],['<b>Saldo previsto final</b>',a.balance]])+(shift?'<p><b>Receitas previstas destinadas a '+next+': '+money(shift)+'</b><br><small>Informativo: já consideradas nas entradas conforme a data de caixa; não somar novamente.</small></p>':'')+fold('Terceiros a receber na projeção',thirdProjectionDetail(m))+fold('Ver referência das receitas',projectionReceiptDetail(m)))}
 // Proporção em centavos, sem atribuir um pagamento bancário a um reembolso pessoal.
 function splitOutstanding(groups,p){let a=[...groups],total=sum(a,x=>x[1]),left=Math.min(total,Math.max(0,p));return a.map(([name,v])=>{let share=Math.min(v,left,Math.round(left*v/(total||1)));left-=share;total-=v;return [name,v-share]})}
 function cardBreakdownRows(c,m,monthly){let totals=new Map(),add=(name,v)=>totals.set(name,(totals.get(name)||0)+v),first=active(db.LANCAMENTOS).filter(x=>x.card===c.id).map(x=>x.start.slice(0,7)).sort()[0];let last=m;if(!monthly)for(let l of active(db.LANCAMENTOS).filter(x=>x.card===c.id&&x.purchase<=m+'-31'&&x.type!=='Fixa')){let k=dateAt(l.start,l.qty-1).slice(0,7);if(k>last)last=k}for(let k=monthly?m:first;k&&k<=last;k=dateAt(k+'-01',1).slice(0,7)){let es=entries(k).filter(x=>x.card===c.id&&(monthly||x.purchase<=m+'-31'&&(x.type!=='Fixa'||k<=m))),ref='F:'+c.id+':'+k,a=allocation(ref,monthly?undefined:m),g=new Map();for(let x of es)if(x.thirdPerson)g.set(x.thirdPerson,(g.get(x.thirdPerson)||0)+x.amount);add('Minhas compras',Math.max(0,sum(es.filter(x=>!x.thirdPerson),x=>x.amount)-a.own));for(let [name,v] of splitOutstanding(g,a.third))add(name,v)}return [...totals].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])}
@@ -342,5 +297,5 @@ function avulsaEdit(old){
 
 function compactSections(){let titles=page===7?['Categorias','Histórico de pagamentos','Lixeira','Ajuda e primeiros passos']:page===3?(selectedCard?['Compras cadastradas']:[]):page===9?['Previsão mensal']:page===10?['Histórico de recebimentos']:page===1?['Compras cadastradas']:[];for(let c of $('content').querySelectorAll('.card')){let h=c.querySelector(':scope > h2');if(!h||!titles.includes(h.textContent.trim()))continue;let d=document.createElement('details'),summary=document.createElement('summary');d.className='finance-fold';summary.textContent=h.textContent;d.append(summary);h.remove();while(c.firstChild)d.append(c.firstChild);c.append(d)}}
 
-function backupJSON(){let url=URL.createObjectURL(new Blob([JSON.stringify({version:'1.2.9.2',exportedAt:new Date().toISOString(),data:db},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='controle-financeiro-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function backupJSON(){let url=URL.createObjectURL(new Blob([JSON.stringify({version:'1.2.9.3',exportedAt:new Date().toISOString(),data:db},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='controle-financeiro-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function refreshData(){if(busy)return;busy=true;try{await read();render();$('sync').textContent='Dados atualizados';notice('Dados atualizados a partir da sua planilha.')}catch(e){notice(e.message)}finally{busy=false}}

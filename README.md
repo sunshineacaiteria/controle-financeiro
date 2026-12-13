@@ -133,3 +133,8 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 ## V1.2.9.2 — Projeção pessoal
 - Projeção pessoal exclui pagamentos realizados e previstos de cartões e empréstimos de terceiros, inclusive na abertura da série. Mantém somente a parte própria da fatura e os fluxos de compras avulsas com impacto no caixa. Detalhamento discrimina saídas e devoluções dessas compras.
 - Saldo disponível realizado, orçamento mensal, controle de terceiros e dados existentes mantidos. A projeção pessoal pode divergir do caixa bancário real quando há pagamentos de terceiros. Relatórios projetados acompanham a mesma regra; realizados permanecem intactos.
+
+## V1.2.9.3 — Resultado mensal simplificado
+- Resultado previsto = receitas pessoais do mês de referência menos despesas pessoais totais do mês, pagas ou pendentes. Remove a prioridade de consumo do saldo anterior.
+- Detalhamento do orçamento simplificado. Saldo disponível, terceiros a receber, projeção de caixa e referência das receitas preservados.
+- Sem alteração de estrutura ou migração de dados.
