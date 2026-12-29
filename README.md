@@ -162,3 +162,8 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Projetado considera os compromissos integrais, inclusive quando pagos antecipadamente, sem repetir pagamentos; realizado considera os pagamentos efetivos, inclusive parciais, atribuídos ao vencimento. Pagamentos órfãos sem referência de vencimento utilizam a data real.
 - Compras próprias e de terceiros em uma mesma fatura são separadas pela lógica existente de alocação. O detalhamento por categoria distribui a parte pessoal proporcionalmente, com arredondamento em centavos.
 - Saldo acumulado, gráfico de caixa, tela principal e detalhamento financeiro permanecem inalterados. Não há migração de dados.
+
+## V1.2.9.8 — Saldo acumulado por competência nos relatórios
+- Saldo acumulado = saldo inicial configurado + sobras por competência de todos os meses até o selecionado. A abertura do ano também segue competência, sem contar novamente receitas ou despesas antecipadas de dezembro para janeiro.
+- Cabeçalho sem “(caixa)”; gráfico, saldo anterior, saldo final e exportação Excel seguem a mesma regra. Reservas e terceiros permanecem informativos, sem integrar a soma das sobras pessoais.
+- Saldo disponível, saldo previsto final e detalhamento de caixa da visão geral não foram alterados. Sem migração de dados.
