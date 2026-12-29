@@ -150,3 +150,15 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Aviso de nova versão com botão Atualizar agora; não recarrega sozinho nem interrompe salvamentos ou formulários abertos. Reabre com URL única e arquivos JS/CSS versionados.
 - Publicar os oito arquivos juntos na raiz do GitHub Pages. Em cada atualização futura, alterar APP_VERSION, version.json, versão do login e parâmetros JS/CSS de index.html. O aviso só funciona após instalar esta versão pela primeira vez; celulares com versões anteriores precisam abrir o endereço atualizado manualmente.
 - Nenhum cálculo ou esquema de dados alterado. A disponibilidade depende da publicação do GitHub Pages; não é possível forçar a atualização de um aparelho offline ou de uma versão que ainda não possua o verificador.
+
+## V1.2.9.6 — Receitas por competência nos relatórios
+- Receita, receita acumulada e sobra do mês dos relatórios respeitam a referência financeira, inclusive virada do ano, antecipações e recebimentos parciais. Dashboard e exportação anual Excel seguem a mesma regra.
+- Projetado mostra as receitas previstas por referência; realizado agrupa apenas recebimentos efetivos por referência do registro. Se o cadastro original não existir, usa a data real de recebimento como fallback.
+- A sobra do mês é a receita menos a despesa apresentada. Investimentos e terceiros permanecem informativos. Despesas e saldos acumulados mantêm a lógica de caixa original; saldo de abertura usa os fluxos de caixa.
+- Visão geral, detalhamento de caixa, reserva do mês seguinte, Google Sheets e estrutura de dados permanecem inalterados.
+
+## V1.2.9.7 — Despesas por competência nos relatórios
+- Despesas, despesas acumuladas, sobra, categorias, cartões e comprometimento das visões mensal/anual e do Excel seguem o vencimento da parcela ou a competência da fatura.
+- Projetado considera os compromissos integrais, inclusive quando pagos antecipadamente, sem repetir pagamentos; realizado considera os pagamentos efetivos, inclusive parciais, atribuídos ao vencimento. Pagamentos órfãos sem referência de vencimento utilizam a data real.
+- Compras próprias e de terceiros em uma mesma fatura são separadas pela lógica existente de alocação. O detalhamento por categoria distribui a parte pessoal proporcionalmente, com arredondamento em centavos.
+- Saldo acumulado, gráfico de caixa, tela principal e detalhamento financeiro permanecem inalterados. Não há migração de dados.
