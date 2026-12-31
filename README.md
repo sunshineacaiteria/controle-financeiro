@@ -167,3 +167,11 @@ Configurações é o último item de navegação no desktop e no menu Mais do ce
 - Saldo acumulado = saldo inicial configurado + sobras por competência de todos os meses até o selecionado. A abertura do ano também segue competência, sem contar novamente receitas ou despesas antecipadas de dezembro para janeiro.
 - Cabeçalho sem “(caixa)”; gráfico, saldo anterior, saldo final e exportação Excel seguem a mesma regra. Reservas e terceiros permanecem informativos, sem integrar a soma das sobras pessoais.
 - Saldo disponível, saldo previsto final e detalhamento de caixa da visão geral não foram alterados. Sem migração de dados.
+
+## V1.2.9.9 — Recebimentos, adiantamentos e quitação com desconto
+
+- Receitas aparecem nos lançamentos e recebimentos do mês de sua data prevista, com indicação da referência financeira quando for o mês seguinte.
+- Recebimento definitivo atualiza somente a ocorrência confirmada; parcial mantém a diferença pendente. O estorno recalcula a previsão e preserva o cadastro recorrente.
+- Controle de terceiros: "Adiantar pagamento" registra o valor realmente pago, a data e a previsão de devolução. O reembolso vinculado recompõe o saldo disponível até o valor adiantado, sem entrar na receita pessoal. Em faturas, o pagamento é lançado na própria fatura, sem duplicação. Uma antecipação por parcela; valores já pagos sem vínculo individual limitam a antecipação para evitar duplicidade.
+- Pagamentos pessoais diretos, inclusive empréstimos e financiamentos: "Quitar com desconto" registra a economia, reduz a despesa efetiva e encerra o saldo da parcela; não altera parcelas futuras. Para faturas de cartão e terceiros, a quitação mantém as regras anteriores.
+- A planilha existente permanece compatível; novos campos são adicionados apenas aos registros criados pelas novas operações. Faça backup antes de publicar.
